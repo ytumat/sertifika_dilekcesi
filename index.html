@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sertifika Talep Dilekçesi</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Excel okuma kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- PDF oluşturma kütüphaneleri -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Uygulama JavaScript dosyası -->
+    <script src="js/app.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Sertifika Talep Dilekçesi Oluşturma</h2>
+
+    <!-- ================================= -->
+    <!-- ÖĞRENCİ BİLGİLERİ -->
+    <!-- ================================= -->
+
+    <form id="dilekceForm">
+
+        <div class="form-group">
+            <label for="ad">Adınız:</label>
+            <input type="text" id="ad" required>
+        </div>
+
+        <div class="form-group">
+            <label for="soyad">Soyadınız:</label>
+            <input type="text" id="soyad" required>
+        </div>
+
+        <div class="form-group">
+            <label for="numara">Öğrenci Numarası:</label>
+            <input type="text" id="numara" required>
+        </div>
+
+        <div class="form-group">
+            <label for="emailUser">YTÜ E-posta Kullanıcı Adınız:</label>
+
+            <div class="email-wrapper">
+
+                <input
+                    type="text"
+                    id="emailUser"
+                    placeholder="kullaniciadi"
+                    pattern="^[^@\s]+$"
+                    required
+                >
+
+                <span>@std.yildiz.edu.tr</span>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="telefon">Cep Telefonu:</label>
+            <input type="tel" id="telefon" required>
+        </div>
+
+        <div class="form-group">
+
+            <label for="bolumSelect">
+                Bölümünüzü Seçiniz:
+            </label>
+
+            <select id="bolumSelect" required>
+
+                <option value="MATEMATİK BÖLÜM BAŞKANLIĞINA">
+                    MATEMATİK
+                </option>
+
+                <option value="FİZİK BÖLÜM BAŞKANLIĞINA">
+                    FİZİK
+                </option>
+
+                <option value="KİMYA BÖLÜM BAŞKANLIĞINA">
+                    KİMYA
+                </option>
+
+                <option value="İSTATİSTİK BÖLÜM BAŞKANLIĞINA">
+                    İSTATİSTİK
+                </option>
+
+                <option value="MOLEKÜLER BİYOLOJİ VE GENETİK BÖLÜM BAŞKANLIĞINA">
+                    MOLEKÜLER BİYOLOJİ VE GENETİK
+                </option>
+
+                <option value="TÜRK DİLİ VE EDEBİYATI BÖLÜM BAŞKANLIĞINA">
+                    TÜRK DİLİ VE EDEBİYATI
+                </option>
+
+                <option value="BATI DİLLERİ VE EDEBİYATLARI BÖLÜM BAŞKANLIĞINA">
+                    BATI DİLLERİ VE EDEBİYATLARI
+                </option>
+
+            </select>
+
+        </div>
+
+        <hr>
+
+        <!-- ================================= -->
+        <!-- SERTİFİKA SEÇİMİ -->
+        <!-- ================================= -->
+
+        <div class="form-group">
+
+            <label for="sertifikaSelect">
+                Sertifika Seçiniz:
+            </label>
+
+            <select id="sertifikaSelect" disabled required>
+
+                <option value="">
+                    Ders havuzu yükleniyor...
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- EXCEL YÜKLEME DURUMU -->
+
+        <div id="veriDurumu" class="status-box">
+            Ders havuzu yükleniyor...
+        </div>
+
+        <!-- ================================= -->
+        <!-- DERS ARAMA ALANI -->
+        <!-- ================================= -->
+
+        <div id="dersAramaAlani" hidden>
+
+            <hr>
+
+            <h3>Sertifika Derslerini Ekle</h3>
+
+            <div class="form-group">
+
+                <label for="dersKodu">
+                    Ders Kodunu Yazınız:
+                </label>
+
+                <input
+                    type="text"
+                    id="dersKodu"
+                    placeholder="Örn: MAT123"
+                    autocomplete="off"
+                >
+
+                <small>
+                    Ders kodunu yazdıkça eşleşen dersler listelenecektir.
+                </small>
+
+            </div>
+
+            <!-- ARAMA SONUÇLARI -->
+
+            <div
+                id="aramaSonucu"
+                class="search-results"
+                aria-live="polite"
+            ></div>
+
+            <hr>
+
+            <h3>
+                Eklediğiniz Dersler
+                (<span id="dersSayisi">0</span>)
+            </h3>
+
+            <div id="eklenenDersler">
+                Henüz ders eklenmedi.
+            </div>
+
+        </div>
+
+        <hr>
+
+        <button
+            type="submit"
+            id="dilekceOlusturBtn"
+            class="primary-btn"
+        >
+            Dilekçeyi Oluştur
+        </button>
+
+    </form>
+
+
+    <!-- ================================= -->
+    <!-- DİLEKÇE ÇIKTISI -->
+    <!-- ================================= -->
+
+    <div
+        id="dilekceOutput"
+        class="letter-section"
+        hidden
+    >
+
+        <p class="tarih-sag" id="outTarih"></p>
+
+        <p class="center-text">
+            <strong>FEN-EDEBİYAT FAKÜLTESİ</strong>
+        </p>
+
+        <p class="center-text" id="outBolum"></p>
+
+        <p class="letter-paragraph">
+
+            <strong id="outAkademikYil"></strong>
+
+            Eğitim-Öğretim yılı
+
+            <strong id="outDonem"></strong>
+
+            dönemi sonunda bölümünüzden mezun oldum.
+
+            Bölümünüz bünyesinde açılan
+
+            <strong id="outSertifikaAdi"></strong>
+
+            sertifika programı kapsamında aşağıda belirtilen
+            dersleri başarıyla tamamladım.
+
+            İlgili sertifikanın düzenlenerek tarafıma verilmesini
+            arz ederim.
+
+        </p>
+
+        <div class="letter-courses">
+
+            <strong>
+                Sertifika Kapsamında Aldığım Dersler:
+            </strong>
+
+            <div id="outDersler"></div>
+
+        </div>
+
+        <p class="letter-name" id="outAdSoyad"></p>
+
+        <p id="outTelefon"></p>
+
+        <p id="outEmail"></p>
+
+        <p
+            id="outEpostaNotu"
+            class="letter-footer-text"
+        ></p>
+
+        <!-- PDF İNDİRME -->
+
+        <div id="downloadBtnDiv" class="download-area">
+
+            <button
+                type="button"
+                id="downloadBtn"
+                class="primary-btn"
+            >
+                📥 PDF Olarak İndir
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

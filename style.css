@@ -1,0 +1,331 @@
+
+/* ==========================================
+   GENEL SAYFA TASARIMI
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #f3f5f8;
+    font-family: Arial, sans-serif;
+    color: #252525;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h3 {
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+    margin: 25px 0;
+}
+
+
+/* ==========================================
+   FORM ALANLARI
+========================================== */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #245da8;
+    box-shadow: 0 0 0 2px rgba(36, 93, 168, 0.1);
+}
+
+small {
+    display: block;
+    margin-top: 7px;
+    color: #777;
+}
+
+.email-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.email-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+.email-wrapper span {
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   BUTONLAR
+========================================== */
+
+button {
+    cursor: pointer;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 6px;
+    background: #e9edf3;
+    color: #222;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    background: #245da8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   EXCEL YÜKLEME DURUMU
+========================================== */
+
+.status-box {
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 6px;
+    background: #eef3f9;
+    font-size: 14px;
+}
+
+.status-success {
+    background: #e9f7ef;
+    color: #217344;
+}
+
+.status-error {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+
+/* ==========================================
+   DERS ARAMA SONUÇLARI
+========================================== */
+
+.search-results {
+    margin-top: 12px;
+}
+
+.course-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    margin-bottom: 9px;
+    background: #fff;
+}
+
+.course-info {
+    min-width: 0;
+}
+
+.course-code {
+    font-weight: bold;
+    color: #245da8;
+}
+
+.course-name {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #555;
+}
+
+.add-btn {
+    flex-shrink: 0;
+    background: #e6f4eb;
+    color: #217344;
+}
+
+.add-btn:disabled {
+    background: #eee;
+    color: #777;
+}
+
+
+/* ==========================================
+   EKLENEN DERSLER
+========================================== */
+
+.selected-course {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    margin-bottom: 8px;
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #b42318;
+    flex-shrink: 0;
+}
+
+.empty-message {
+    padding: 15px;
+    background: #f7f7f7;
+    color: #777;
+    border-radius: 6px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   DİLEKÇE TASARIMI
+========================================== */
+
+.letter-section {
+    margin-top: 35px;
+    padding: 45px;
+    border: 1px solid #ddd;
+    background: white;
+    color: black;
+    line-height: 1.7;
+    font-family: Arial, sans-serif;
+}
+
+.tarih-sag {
+    text-align: right;
+    margin-bottom: 35px;
+}
+
+.center-text {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.letter-paragraph {
+    margin-top: 35px;
+    text-align: justify;
+    line-height: 1.9;
+}
+
+.letter-courses {
+    margin-top: 25px;
+}
+
+.letter-course-item {
+    margin: 8px 0;
+    padding-left: 5px;
+    line-height: 1.6;
+}
+
+.letter-name {
+    text-align: right;
+    margin-top: 40px;
+    font-weight: bold;
+}
+
+.letter-footer-text {
+    text-align: center;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+.download-area {
+    margin-top: 30px;
+}
+
+
+/* ==========================================
+   GİZLİ ALANLAR
+========================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   MOBİL TASARIM
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .email-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .email-wrapper span {
+        font-size: 12px;
+    }
+
+    .course-card,
+    .selected-course {
+        align-items: flex-start;
+    }
+
+    .letter-section {
+        padding: 20px;
+        font-size: 13px;
+    }
+
+}
