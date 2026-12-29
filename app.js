@@ -61,6 +61,8 @@ async function dersHavuzunuYukle() {
         const rows = XLSX.utils.sheet_to_json(sheet, {
             defval: ""
         });
+        console.log("EXCEL SATIRLARI:", rows);
+console.log("EXCEL SÜTUNLARI:", Object.keys(rows[0] || {}));
 
         tumDersler = rows.map(row => ({
     sertifikaKodu: String(row["Sertifika Kodu"] ?? "").trim(),
@@ -187,6 +189,9 @@ function dersAra(arananKod) {
         .toUpperCase();
 
     if (!aranan || !aktifSertifika) return;
+    console.log("ARANAN KOD:", aranan);
+console.log("AKTİF SERTİFİKA:", aktifSertifika);
+console.log("TÜM DERSLER:", tumDersler);
 
     console.log("Aktif sertifika:", aktifSertifika);
     console.log("Excel dersleri:", tumDersler);
