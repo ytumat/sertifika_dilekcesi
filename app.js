@@ -476,102 +476,111 @@ document.getElementById("outTelefon").textContent =
 // 13. PDF İNDİR
 // ==========================================
 
+
 document.getElementById("downloadBtn")
 .addEventListener("click", async function() {
 
     const buton = this;
-
-    const indirmeAlani =
-        document.getElementById("downloadBtnDiv");
+    const indirmeAlani = document.getElementById("downloadBtnDiv");
+    const dilekce = document.getElementById("dilekceOutput");
 
     buton.disabled = true;
     buton.textContent = "PDF hazırlanıyor...";
-
     indirmeAlani.hidden = true;
 
     try {
 
-        const canvas = await html2canvas(dilekceOutput, {
+        // PDF için masaüstü genişliğinde geçici belge oluştur
+        const kopya = dilekce.cloneNode(true);
+
+        kopya.style.width = "794px";
+        kopya.style.maxWidth = "794px";
+        kopya.style.minHeight = "1123px";
+        kopya.style.height = "1123px";
+        kopya.style.margin = "0";
+        kopya.style.padding = "65px";
+        kopya.style.boxSizing = "border-box";
+        kopya.style.border = "none";
+        kopya.style.boxShadow = "none";
+        kopya.style.background = "#ffffff";
+        kopya.style.overflow = "hidden";
+        kopya.style.position = "fixed";
+        kopya.style.left = "-10000px";
+        kopya.style.top = "0";
+
+        const kopyaButonu = kopya.querySelector("#downloadBtnDiv");
+
+        if (kopyaButonu) {
+            kopyaButonu.remove();
+        }
+
+        document.body.appendChild(kopya);
+
+        const canvas = await html2canvas(kopya, {
             scale: 2,
             useCORS: true,
-            backgroundColor: "#ffffff"
+            backgroundColor: "#ffffff",
+            windowWidth: 794
         });
 
-        const pdf = new window.jspdf.jsPDF("p", "mm", "a4");
+        document.body.removeChild(kopya);
 
-        const genislik = 190;
-        const yukseklik = 277;
+        const { jsPDF } = window.jspdf;
 
-        const oran = canvas.width / genislik;
+        const pdf = new jsPDF("p", "mm", "a4");
 
-        const sayfaPiksel = Math.floor(yukseklik * oran);
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
 
-        let y = 0;
-        let sayfa = 0;
+        const pdfWidth = 190;
+        const pdfHeight = 277;
 
-        while (y < canvas.height) {
+        const oran = Math.min(
+            pdfWidth / canvas.width,
+            pdfHeight / canvas.height
+        );
 
-            const parcaYukseklik = Math.min(
-                sayfaPiksel,
-                canvas.height - y
-            );
+        const imgWidth = canvas.width * oran;
+        const imgHeight = canvas.height * oran;
 
-            const parca = document.createElement("canvas");
+        const x = (210 - imgWidth) / 2;
+        const y = (297 - imgHeight) / 2;
 
-            parca.width = canvas.width;
-            parca.height = parcaYukseklik;
+        pdf.addImage(
+            imgData,
+            "JPEG",
+            x,
+            y,
+            imgWidth,
+            imgHeight
+        );
 
-            parca.getContext("2d").drawImage(
-                canvas,
-                0, y,
-                canvas.width, parcaYukseklik,
-                0, 0,
-                canvas.width, parcaYukseklik
-            );
+        pdf.setFont("helvetica", "italic");
+        pdf.setFontSize(7);
+        pdf.setTextColor(150);
 
-            if (sayfa > 0) pdf.addPage();
-
-            pdf.addImage(
-                parca.toDataURL("image/jpeg", 0.92),
-                "JPEG",
-                10,
-                10,
-                genislik,
-                parcaYukseklik / oran
-            );
-
-            pdf.setFont("helvetica", "italic");
-            pdf.setFontSize(7);
-            pdf.setTextColor(150);
-
-            pdf.text(
-                "(Form No: FR-0606; Revizyon Tarihi:14.01.2014; Revizyon No:00)",
-                10,
-                292
-            );
-
-            y += parcaYukseklik;
-            sayfa++;
-
-        }
+        pdf.text(
+            "(Form No: FR-0606; Revizyon Tarihi:14.01.2014; Revizyon No:00)",
+            10,
+            292
+        );
 
         const ad = document.getElementById("ad").value.trim();
         const soyad = document.getElementById("soyad").value.trim();
 
         pdf.save(`${ad}_${soyad}_Sertifika_Dilekcesi.pdf`);
 
+        document.body.removeChild(kopya);
+
     } catch (error) {
 
-        console.error(error);
+        console.error("PDF hatası:", error);
 
-        alert("PDF oluşturulamadı.");
+        alert("PDF oluşturulurken hata meydana geldi.");
 
     } finally {
 
         indirmeAlani.hidden = false;
-
         buton.disabled = false;
-
         buton.textContent = "📥 PDF Olarak İndir";
 
     }
