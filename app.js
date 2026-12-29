@@ -597,7 +597,7 @@ form.addEventListener("submit", function(e) {
         sertifika.sertifikaAdi;
 
     document.getElementById("outAdSoyad").textContent =
-    "Adı-Soyadı: " + ad + " " + soyad;
+        ad + " " + soyad;
 
 document.getElementById("outNo").textContent =
     "Öğrenci No: " + numara;
