@@ -455,3 +455,43 @@ body {
     }
 
 }
+
+
+/* PDF ve dilekçe sıkı yerleşim */
+
+#dilekceOutput {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 25px 35px !important;
+    line-height: 1.35 !important;
+}
+
+/* Dilekçe paragrafları */
+#dilekceOutput p {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+    line-height: 1.35 !important;
+}
+
+/* Öğrenci bilgileri */
+#outAdSoyad,
+#outNo,
+#outTelefon,
+#outEmail {
+    margin-top: 3px !important;
+    margin-bottom: 3px !important;
+    line-height: 1.2 !important;
+}
+
+/* Dersler */
+#outDersler p {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+    line-height: 1.2 !important;
+    font-size: 12px !important;
+}
+
+/* İmza ve alt metin */
+#outEpostaNotu {
+    margin-top: 15px !important;
+}
