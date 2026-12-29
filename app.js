@@ -10,6 +10,8 @@ const EXCEL_URL = "./ders_havuzu.xlsx";
 let tumDersler = [];
 let secilenDersler = [];
 let aktifSertifika = "";
+let aramaSecimleri = new Set();
+const MAX_DERS = 10;
 
 
 // ==========================================
@@ -156,6 +158,7 @@ sertifikaSelect.addEventListener("change", function() {
     aktifSertifika = this.value;
 
     secilenDersler = [];
+    aramaSecimleri.clear();
 
     dersKodu.value = "";
     aramaSonucu.innerHTML = "";
@@ -173,13 +176,15 @@ sertifikaSelect.addEventListener("change", function() {
 });
 
 
+
 // ==========================================
-// 7. DERS ARAMA
+// 7. TOPLU DERS ARAMA VE SEÇİM
 // ==========================================
 
 function dersAra(arananKod) {
 
     aramaSonucu.innerHTML = "";
+    aramaSecimleri.clear();
 
     const aranan = String(arananKod)
         .trim()
@@ -187,7 +192,7 @@ function dersAra(arananKod) {
         .toUpperCase();
 
     if (!aranan || !aktifSertifika) return;
-   
+
     const bulunanlar = tumDersler.filter(ders => {
 
         const excelSertifika = String(ders.sertifikaKodu).trim();
@@ -205,75 +210,238 @@ function dersAra(arananKod) {
     });
 
     if (bulunanlar.length === 0) {
-
         aramaSonucu.textContent = "Eşleşen ders bulunamadı.";
-
         return;
-
     }
+
+    // Başlık
+    const baslik = document.createElement("p");
+    baslik.textContent = bulunanlar.length + " ders bulundu. Eklemek istediklerinizi seçiniz.";
+    baslik.style.fontWeight = "bold";
+
+    aramaSonucu.appendChild(baslik);
+
+    // Ders kartlarının bulunduğu alan
+    const liste = document.createElement("div");
 
     bulunanlar.forEach(ders => {
 
         const kart = document.createElement("div");
         kart.className = "course-card";
 
-        const bilgi = document.createElement("span");
+        const solAlan = document.createElement("div");
+        solAlan.style.display = "flex";
+        solAlan.style.alignItems = "center";
+        solAlan.style.gap = "12px";
+        solAlan.style.flex = "1";
+        solAlan.style.minWidth = "0";
 
-        bilgi.textContent =
-            ders.dersKodu + " - " + ders.dersAdi;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.style.width = "20px";
+        checkbox.style.height = "20px";
+        checkbox.style.flexShrink = "0";
 
-        const buton = document.createElement("button");
-
-        buton.type = "button";
-
-        const eklendi = secilenDersler.some(
+        const zatenEkli = secilenDersler.some(
             d => d.dersKodu === ders.dersKodu
         );
 
-        buton.textContent = eklendi ? "Eklendi" : "Ders Ekle";
-        buton.disabled = eklendi;
+        checkbox.disabled = zatenEkli;
 
-        buton.addEventListener("click", function() {
-            dersEkle(ders);
+        const bilgi = document.createElement("div");
+        bilgi.className = "course-info";
+
+        const kod = document.createElement("div");
+        kod.className = "course-code";
+        kod.textContent = ders.dersKodu;
+
+        const ad = document.createElement("div");
+        ad.className = "course-name";
+        ad.textContent = ders.dersAdi;
+
+        bilgi.appendChild(kod);
+        bilgi.appendChild(ad);
+
+        solAlan.appendChild(checkbox);
+        solAlan.appendChild(bilgi);
+
+        if (zatenEkli) {
+            const etiket = document.createElement("span");
+            etiket.textContent = "Eklendi";
+            etiket.style.color = "#217344";
+            etiket.style.fontSize = "12px";
+            kart.appendChild(solAlan);
+            kart.appendChild(etiket);
+        } else {
+            kart.appendChild(solAlan);
+        }
+
+        checkbox.addEventListener("change", function() {
+
+            if (this.checked) {
+                aramaSecimleri.add(ders.dersKodu);
+            } else {
+                aramaSecimleri.delete(ders.dersKodu);
+            }
+
+            secimSayisiniGuncelle();
+
         });
 
-        kart.appendChild(bilgi);
-        kart.appendChild(buton);
-
-        aramaSonucu.appendChild(kart);
+        liste.appendChild(kart);
 
     });
+
+    aramaSonucu.appendChild(liste);
+
+    // Tümünü seç / temizle butonları
+    const kontrolAlani = document.createElement("div");
+    kontrolAlani.style.display = "flex";
+    kontrolAlani.style.gap = "8px";
+    kontrolAlani.style.flexWrap = "wrap";
+    kontrolAlani.style.marginTop = "12px";
+
+    const tumunuSec = document.createElement("button");
+    tumunuSec.type = "button";
+    tumunuSec.textContent = "Tümünü Seç";
+
+    const secimiTemizle = document.createElement("button");
+    secimiTemizle.type = "button";
+    secimiTemizle.textContent = "Seçimi Temizle";
+
+    kontrolAlani.appendChild(tumunuSec);
+    kontrolAlani.appendChild(secimiTemizle);
+
+    aramaSonucu.appendChild(kontrolAlani);
+
+    // Seçim sayacı
+    const sayac = document.createElement("p");
+    sayac.style.marginTop = "12px";
+    sayac.style.fontWeight = "bold";
+
+    aramaSonucu.appendChild(sayac);
+
+    // Toplu ekleme butonu
+    const topluEkle = document.createElement("button");
+    topluEkle.type = "button";
+    topluEkle.className = "primary-btn";
+    topluEkle.textContent = "Seçilen Dersleri Ekle";
+    topluEkle.style.marginTop = "10px";
+    topluEkle.disabled = true;
+
+    aramaSonucu.appendChild(topluEkle);
+
+    function secimSayisiniGuncelle() {
+
+        const sayi = aramaSecimleri.size;
+
+        sayac.textContent = sayi + " ders seçildi.";
+
+        topluEkle.textContent =
+            sayi + " Dersi Ekle";
+
+        topluEkle.disabled = sayi === 0;
+
+    }
+
+    // Tüm uygun dersleri seç
+    tumunuSec.addEventListener("click", function() {
+
+        const checkboxlar = liste.querySelectorAll(
+            'input[type="checkbox"]:not(:disabled)'
+        );
+
+        checkboxlar.forEach(cb => {
+            cb.checked = true;
+            cb.dispatchEvent(new Event("change"));
+        });
+
+    });
+
+    // Seçimleri temizle
+    secimiTemizle.addEventListener("click", function() {
+
+        const checkboxlar = liste.querySelectorAll(
+            'input[type="checkbox"]'
+        );
+
+        checkboxlar.forEach(cb => {
+            if (!cb.disabled) {
+                cb.checked = false;
+                cb.dispatchEvent(new Event("change"));
+            }
+        });
+
+    });
+
+    // Seçilen dersleri topluca ekle
+    topluEkle.addEventListener("click", function() {
+
+        const eklenecekler = bulunanlar.filter(ders =>
+            aramaSecimleri.has(ders.dersKodu)
+        );
+
+        dersleriTopluEkle(eklenecekler);
+
+    });
+
+    secimSayisiniGuncelle();
 
 }
 
 
+// Ders kodu yazıldıkça arama yap
 dersKodu.addEventListener("input", function() {
     dersAra(this.value);
 });
 
 
-
 // ==========================================
-// 8. DERS EKLE
+// 8. DERSLERİ TOPLU EKLE
 // ==========================================
 
-function dersEkle(ders) {
+function dersleriTopluEkle(dersler) {
 
-    const mevcut = secilenDersler.some(
-        d => d.dersKodu === ders.dersKodu
+    const yeniDersler = dersler.filter(ders =>
+        !secilenDersler.some(
+            mevcut => mevcut.dersKodu === ders.dersKodu
+        )
     );
 
-    if (mevcut) return;
+    if (secilenDersler.length + yeniDersler.length > MAX_DERS) {
 
-    secilenDersler.push({
-        dersKodu: ders.dersKodu,
-        dersAdi: ders.dersAdi
+        alert(
+            "En fazla " + MAX_DERS +
+            " ders ekleyebilirsiniz. Şu anda " +
+            secilenDersler.length +
+            " dersiniz var."
+        );
+
+        return;
+
+    }
+
+    if (yeniDersler.length === 0) return;
+
+    yeniDersler.forEach(ders => {
+
+        secilenDersler.push({
+            dersKodu: ders.dersKodu,
+            dersAdi: ders.dersAdi
+        });
+
     });
 
+    // Arama alanını temizle
     dersKodu.value = "";
     aramaSonucu.innerHTML = "";
+    aramaSecimleri.clear();
 
+    // Eklenen dersleri güncelle
     dersleriGoster();
+
+    // Dilekçe önizlemesini gizle
+    dilekceOutput.hidden = true;
 
     dersKodu.focus();
 
