@@ -341,3 +341,117 @@ button:disabled {
 #dilekceOutput * {
     outline: none;
 }
+
+
+/* =====================================
+   MOBİL UYUMLULUK
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 16px !important;
+    }
+
+    h2 {
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        min-height: 44px;
+        font-size: 16px !important;
+        margin-bottom: 12px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    button {
+        min-height: 44px;
+        max-width: 100%;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .course-card,
+    .selected-course {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .course-card span,
+    .selected-course span {
+        flex: 1 1 150px;
+        overflow-wrap: anywhere;
+    }
+
+    #dersAramaAlani {
+        width: 100%;
+    }
+
+    #aramaSonucu,
+    #eklenenDersler {
+        width: 100%;
+    }
+
+    #dilekceOutput {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 16px !important;
+        margin-top: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    #downloadBtn {
+        width: 100%;
+    }
+
+}
+
+/* Küçük telefonlar */
+
+@media screen and (max-width: 380px) {
+
+    .container {
+        padding: 10px !important;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    #dilekceOutput {
+        padding: 10px !important;
+    }
+
+}
