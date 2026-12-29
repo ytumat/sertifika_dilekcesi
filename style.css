@@ -329,3 +329,15 @@ button:disabled {
     }
 
 }
+
+/* Dilekçe PDF görünümünde dış çerçeveyi kaldır */
+#dilekceOutput {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* İç bölümlerdeki çerçeveleri de kaldır */
+#dilekceOutput * {
+    outline: none;
+}
