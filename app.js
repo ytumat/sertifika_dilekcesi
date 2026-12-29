@@ -477,113 +477,52 @@ document.getElementById("outTelefon").textContent =
 // ==========================================
 
 
+
 document.getElementById("downloadBtn")
-.addEventListener("click", async function() {
+.addEventListener("click", function() {
 
-    const buton = this;
+    const ad = document.getElementById("ad").value.trim();
+    const soyad = document.getElementById("soyad").value.trim();
+
+    const input = document.getElementById("dilekceOutput");
     const indirmeAlani = document.getElementById("downloadBtnDiv");
-    const dilekce = document.getElementById("dilekceOutput");
 
-    buton.disabled = true;
-    buton.textContent = "PDF hazırlanıyor...";
-    indirmeAlani.hidden = true;
+    indirmeAlani.style.display = "none";
 
-    try {
+    html2canvas(input, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#FFFFFF",
+        letterRendering: true
+    }).then(canvas => {
 
-        // PDF için masaüstü genişliğinde geçici belge oluştur
-        const kopya = dilekce.cloneNode(true);
-
-        kopya.style.width = "794px";
-        kopya.style.maxWidth = "794px";
-        kopya.style.minHeight = "1123px";
-        kopya.style.height = "1123px";
-        kopya.style.margin = "0";
-        kopya.style.padding = "65px";
-        kopya.style.boxSizing = "border-box";
-        kopya.style.border = "none";
-        kopya.style.boxShadow = "none";
-        kopya.style.background = "#ffffff";
-        kopya.style.overflow = "hidden";
-        kopya.style.position = "fixed";
-        kopya.style.left = "-10000px";
-        kopya.style.top = "0";
-
-        const kopyaButonu = kopya.querySelector("#downloadBtnDiv");
-
-        if (kopyaButonu) {
-            kopyaButonu.remove();
-        }
-
-        document.body.appendChild(kopya);
-
-        const canvas = await html2canvas(kopya, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "#ffffff",
-            windowWidth: 794
-        });
-
-        document.body.removeChild(kopya);
+        const imgData = canvas.toDataURL("image/jpeg", 0.85);
 
         const { jsPDF } = window.jspdf;
 
         const pdf = new jsPDF("p", "mm", "a4");
 
-        const imgData = canvas.toDataURL("image/jpeg", 0.95);
-
-        const pdfWidth = 190;
-        const pdfHeight = 277;
-
-        const oran = Math.min(
-            pdfWidth / canvas.width,
-            pdfHeight / canvas.height
-        );
-
-        const imgWidth = canvas.width * oran;
-        const imgHeight = canvas.height * oran;
-
-        const x = (210 - imgWidth) / 2;
-        const y = (297 - imgHeight) / 2;
-
         pdf.addImage(
             imgData,
             "JPEG",
-            x,
-            y,
-            imgWidth,
-            imgHeight
+            0,
+            0,
+            210,
+            297
         );
-
-        pdf.setFont("helvetica", "italic");
-        pdf.setFontSize(7);
-        pdf.setTextColor(150);
-
-        pdf.text(
-            "(Form No: FR-0606; Revizyon Tarihi:14.01.2014; Revizyon No:00)",
-            10,
-            292
-        );
-
-        const ad = document.getElementById("ad").value.trim();
-        const soyad = document.getElementById("soyad").value.trim();
 
         pdf.save(`${ad}_${soyad}_Sertifika_Dilekcesi.pdf`);
 
-        document.body.removeChild(kopya);
+    }).catch(error => {
 
-    } catch (error) {
+        console.error("PDF oluşturma hatası:", error);
+        alert("PDF oluşturulamadı.");
 
-        console.error("PDF hatası:", error);
+    }).finally(() => {
 
-        alert("PDF oluşturulurken hata meydana geldi.");
+        indirmeAlani.style.display = "block";
 
-    } finally {
-
-        indirmeAlani.hidden = false;
-        buton.disabled = false;
-        buton.textContent = "📥 PDF Olarak İndir";
-
-    }
+    });
 
 });
 
