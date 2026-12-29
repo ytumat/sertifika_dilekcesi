@@ -187,10 +187,22 @@ dersKodu.addEventListener("input", function() {
 
     const bulunanlar = tumDersler.filter(ders => {
 
-        return ders.sertifikaKodu === aktifSertifika &&
-            ders.dersKodu.toLocaleUpperCase("tr-TR").startsWith(aranan);
+    const excelKodu = String(ders.dersKodu)
+        .trim()
+        .replace(/\s+/g, "")
+        .toLocaleUpperCase("tr-TR");
 
-    });
+    const girilenKod = String(aranan)
+        .trim()
+        .replace(/\s+/g, "")
+        .toLocaleUpperCase("tr-TR");
+
+    return (
+        String(ders.sertifikaKodu).trim() === String(aktifSertifika).trim() &&
+        excelKodu.includes(girilenKod)
+    );
+
+});
 
     if (bulunanlar.length === 0) {
 
