@@ -61,9 +61,7 @@ async function dersHavuzunuYukle() {
         const rows = XLSX.utils.sheet_to_json(sheet, {
             defval: ""
         });
-        console.log("EXCEL SATIRLARI:", rows);
-console.log("EXCEL SÜTUNLARI:", Object.keys(rows[0] || {}));
-
+        
         tumDersler = rows.map(row => ({
     sertifikaKodu: String(row["Sertifika Kodu"] ?? "").trim(),
     sertifikaAdi: String(row["Sertifika Adı"] ?? "").trim(),
@@ -189,17 +187,7 @@ function dersAra(arananKod) {
         .toUpperCase();
 
     if (!aranan || !aktifSertifika) return;
-    console.log("ARANAN KOD:", aranan);
-console.log("AKTİF SERTİFİKA:", aktifSertifika);
-console.log("TÜM DERSLER:", tumDersler);
-    console.log("İLK DERS:", tumDersler[0]);
-console.log("AKTİF SERTİFİKA TİPİ:", typeof aktifSertifika);
-console.log("EXCEL SERTİFİKA:", tumDersler[0]?.sertifikaKodu);
-console.log("EXCEL DERS KODU:", tumDersler[0]?.dersKodu);
-
-    console.log("Aktif sertifika:", aktifSertifika);
-    console.log("Excel dersleri:", tumDersler);
-
+   
     const bulunanlar = tumDersler.filter(ders => {
 
         const excelSertifika = String(ders.sertifikaKodu).trim();
@@ -215,8 +203,6 @@ console.log("EXCEL DERS KODU:", tumDersler[0]?.dersKodu);
         );
 
     });
-
-    console.log("Bulunan dersler:", bulunanlar);
 
     if (bulunanlar.length === 0) {
 
@@ -443,10 +429,13 @@ form.addEventListener("submit", function(e) {
         sertifika.sertifikaAdi;
 
     document.getElementById("outAdSoyad").textContent =
-        "Adı-Soyadı: " + ad + " " + soyad;
+    "Adı-Soyadı: " + ad + " " + soyad;
 
-    document.getElementById("outTelefon").textContent =
-        "Cep Tel: " + formatTelefon(telefon);
+document.getElementById("outNo").textContent =
+    "Öğrenci No: " + numara;
+
+document.getElementById("outTelefon").textContent =
+    "Cep Tel: " + formatTelefon(telefon);
 
     document.getElementById("outEmail").textContent =
         "E-posta: " + email;
