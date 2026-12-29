@@ -324,174 +324,106 @@ button:disabled {
     }
 
     .letter-section {
-        padding: 20px;
-        font-size: 13px;
+        padding: 16px;
+        font-size: 14px;
     }
-
 }
 
-/* Dilekçe PDF görünümünde dış çerçeveyi kaldır */
+/* ==========================================
+   DİLEKÇE EKRAN GÖRÜNÜMÜ
+========================================== */
+
 #dilekceOutput {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
+    background: #fff;
+    color: #000;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
 }
 
-/* İç bölümlerdeki çerçeveleri de kaldır */
-#dilekceOutput * {
-    outline: none;
-}
-
-
-/* =====================================
-   MOBİL UYUMLULUK
-===================================== */
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    width: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    margin: 0;
-    width: 100%;
-    overflow-x: hidden;
-}
-
-@media screen and (max-width: 768px) {
-
-    .container {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-        padding: 16px !important;
-    }
-
-    h2 {
-        font-size: 21px;
-        line-height: 1.4;
-    }
-
-    input,
-    select,
-    textarea {
-        width: 100%;
-        max-width: 100%;
-        min-height: 44px;
-        font-size: 16px !important;
-        margin-bottom: 12px;
-    }
-
-    label {
-        display: block;
-        margin-bottom: 5px;
-    }
-
-    button {
-        min-height: 44px;
-        max-width: 100%;
-        font-size: 15px;
-        cursor: pointer;
-    }
-
-    .course-card,
-    .selected-course {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        width: 100%;
-        padding: 12px;
-    }
-
-    .course-card span,
-    .selected-course span {
-        flex: 1 1 150px;
-        overflow-wrap: anywhere;
-    }
-
-    #dersAramaAlani {
-        width: 100%;
-    }
-
-    #aramaSonucu,
-    #eklenenDersler {
-        width: 100%;
-    }
-
-    #dilekceOutput {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 16px !important;
-        margin-top: 20px;
-        overflow-wrap: anywhere;
-    }
-
-    #downloadBtn {
-        width: 100%;
-    }
-
-}
-
-/* Küçük telefonlar */
-
-@media screen and (max-width: 380px) {
-
-    .container {
-        padding: 10px !important;
-    }
-
-    h2 {
-        font-size: 19px;
-    }
-
-    #dilekceOutput {
-        padding: 10px !important;
-    }
-
-}
-
-
-/* PDF ve dilekçe sıkı yerleşim */
-
-#dilekceOutput {
-    border: none !important;
-    box-shadow: none !important;
-    padding: 25px 35px !important;
-    line-height: 1.35 !important;
-}
-
-/* Dilekçe paragrafları */
 #dilekceOutput p {
-    margin-top: 8px !important;
-    margin-bottom: 8px !important;
-    line-height: 1.35 !important;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 /* Öğrenci bilgileri */
+
 #outAdSoyad,
 #outNo,
 #outTelefon,
 #outEmail {
-    margin-top: 3px !important;
-    margin-bottom: 3px !important;
-    line-height: 1.2 !important;
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+    line-height: 1.35 !important;
+    font-size: 14px;
 }
 
-/* Dersler */
+/* Ders listesi */
+
+#outDersler {
+    margin-top: 10px;
+    text-align: left;
+}
+
 #outDersler p {
-    margin-top: 2px !important;
-    margin-bottom: 2px !important;
-    line-height: 1.2 !important;
-    font-size: 12px !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    margin: 3px 0 !important;
+    text-align: left;
 }
 
-/* İmza ve alt metin */
+/* E-posta notu */
+
 #outEpostaNotu {
-    margin-top: 15px !important;
+    margin-top: 20px !important;
 }
+
+/* ==========================================
+   PDF İÇİN SABİT A4 TASARIMI
+========================================== */
+
+#dilekceOutput.pdf-export {
+    width: 794px !important;
+    max-width: none !important;
+    min-height: 1123px;
+    height: auto !important;
+    padding: 65px 70px !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+#dilekceOutput.pdf-export p {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+}
+
+#dilekceOutput.pdf-export #outDersler p {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    margin: 4px 0 !important;
+}
+
+#dilekceOutput.pdf-export #outAdSoyad,
+#dilekceOutput.pdf-export #outNo,
+#dilekceOutput.pdf-export #outTelefon,
+#dilekceOutput.pdf-export #outEmail {
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    margin: 3px 0 !important;
+}
+
+#dilekceOutput.pdf-export .download-area,
+#dilekceOutput.pdf-export #downloadBtnDiv {
+    display: none !important;
+}
+
