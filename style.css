@@ -445,3 +445,18 @@ button:disabled {
 #aramaSonucu .primary-btn {
     margin-top: 12px;
 }
+
+
+/* Dilekçe ekler bölümü */
+
+#outEkler {
+    text-align: left;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+#outEkler p {
+    margin: 3px 0 !important;
+    text-align: left;
+}
