@@ -502,14 +502,26 @@ document.getElementById("downloadBtn")
 
         const pdf = new jsPDF("p", "mm", "a4");
 
-        pdf.addImage(
-            imgData,
-            "JPEG",
-            0,
-            0,
-            210,
-            297
-        );
+        const pdfWidth = 190;
+const pdfHeight = 277;
+
+const oran = Math.min(
+    1,
+    pdfWidth / (canvas.width / 2),
+    pdfHeight / (canvas.height / 2)
+);
+
+const imgWidth = (canvas.width / 2) * oran;
+const imgHeight = (canvas.height / 2) * oran;
+
+pdf.addImage(
+    imgData,
+    "JPEG",
+    (210 - imgWidth) / 2,
+    10,
+    imgWidth,
+    imgHeight
+);
 
         pdf.save(`${ad}_${soyad}_Sertifika_Dilekcesi.pdf`);
 
