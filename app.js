@@ -192,6 +192,10 @@ function dersAra(arananKod) {
     console.log("ARANAN KOD:", aranan);
 console.log("AKTİF SERTİFİKA:", aktifSertifika);
 console.log("TÜM DERSLER:", tumDersler);
+    console.log("İLK DERS:", tumDersler[0]);
+console.log("AKTİF SERTİFİKA TİPİ:", typeof aktifSertifika);
+console.log("EXCEL SERTİFİKA:", tumDersler[0]?.sertifikaKodu);
+console.log("EXCEL DERS KODU:", tumDersler[0]?.dersKodu);
 
     console.log("Aktif sertifika:", aktifSertifika);
     console.log("Excel dersleri:", tumDersler);
