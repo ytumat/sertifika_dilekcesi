@@ -260,6 +260,13 @@ console.log("EXCEL DERS KODU:", tumDersler[0]?.dersKodu);
 
 }
 
+
+dersKodu.addEventListener("input", function() {
+    dersAra(this.value);
+});
+
+
+
 // ==========================================
 // 8. DERS EKLE
 // ==========================================
