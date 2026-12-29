@@ -478,63 +478,102 @@ document.getElementById("outTelefon").textContent =
 
 
 
+
 document.getElementById("downloadBtn")
-.addEventListener("click", function() {
+.addEventListener("click", async function() {
+
+    const buton = this;
+    const indirmeAlani = document.getElementById("downloadBtnDiv");
 
     const ad = document.getElementById("ad").value.trim();
     const soyad = document.getElementById("soyad").value.trim();
 
     const input = document.getElementById("dilekceOutput");
-    const indirmeAlani = document.getElementById("downloadBtnDiv");
 
+    buton.disabled = true;
+    buton.textContent = "PDF hazırlanıyor...";
     indirmeAlani.style.display = "none";
 
-    html2canvas(input, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#FFFFFF",
-        letterRendering: true
-    }).then(canvas => {
+    let kopya = null;
 
-        const imgData = canvas.toDataURL("image/jpeg", 0.85);
+    try {
+
+        // Dilekçenin PDF için bağımsız kopyasını oluştur
+        kopya = input.cloneNode(true);
+
+        kopya.removeAttribute("hidden");
+        kopya.classList.add("pdf-export");
+
+        kopya.style.position = "fixed";
+        kopya.style.left = "-10000px";
+        kopya.style.top = "0";
+        kopya.style.display = "block";
+
+        document.body.appendChild(kopya);
+
+        // PDF için görsel oluştur
+        const canvas = await html2canvas(kopya, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#FFFFFF",
+            letterRendering: true,
+            windowWidth: 1200
+        });
+
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
 
         const { jsPDF } = window.jspdf;
 
         const pdf = new jsPDF("p", "mm", "a4");
 
         const pdfWidth = 190;
-const pdfHeight = 277;
+        const pdfHeight = 277;
 
-const oran = Math.min(
-    1,
-    pdfWidth / (canvas.width / 2),
-    pdfHeight / (canvas.height / 2)
-);
+        // Sabit puntoyu koru, yalnızca taşma varsa küçült
+        const pxToMm = 25.4 / 96;
 
-const imgWidth = (canvas.width / 2) * oran;
-const imgHeight = (canvas.height / 2) * oran;
+        let imgWidth = canvas.width * pxToMm / 2;
+        let imgHeight = canvas.height * pxToMm / 2;
 
-pdf.addImage(
-    imgData,
-    "JPEG",
-    (210 - imgWidth) / 2,
-    10,
-    imgWidth,
-    imgHeight
-);
+        const scale = Math.min(
+            1,
+            pdfWidth / imgWidth,
+            pdfHeight / imgHeight
+        );
+
+        imgWidth *= scale;
+        imgHeight *= scale;
+
+        const x = (210 - imgWidth) / 2;
+        const y = 10;
+
+        pdf.addImage(
+            imgData,
+            "JPEG",
+            x,
+            y,
+            imgWidth,
+            imgHeight
+        );
 
         pdf.save(`${ad}_${soyad}_Sertifika_Dilekcesi.pdf`);
 
-    }).catch(error => {
+    } catch (error) {
 
         console.error("PDF oluşturma hatası:", error);
         alert("PDF oluşturulamadı.");
 
-    }).finally(() => {
+    } finally {
+
+        if (kopya && kopya.parentNode) {
+            kopya.remove();
+        }
 
         indirmeAlani.style.display = "block";
+        buton.disabled = false;
+        buton.textContent = "📥 PDF Olarak İndir";
 
-    });
+    }
 
 });
 
