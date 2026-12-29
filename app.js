@@ -63,16 +63,16 @@ async function dersHavuzunuYukle() {
         });
 
         tumDersler = rows.map(row => ({
-            sertifikaKodu: String(row["Sertifika Kodu"]).trim(),
-            sertifikaAdi: String(row["Sertifika Adı"]).trim(),
-            dersKodu: String(row["Ders Kodu"]).trim(),
-            dersAdi: String(row["Ders Adı"]).trim()
-        })).filter(d =>
-            d.sertifikaKodu &&
-            d.sertifikaAdi &&
-            d.dersKodu &&
-            d.dersAdi
-        );
+    sertifikaKodu: String(row["Sertifika Kodu"] ?? "").trim(),
+    sertifikaAdi: String(row["Sertifika Adı"] ?? "").trim(),
+    dersKodu: String(row["Ders Kodu"] ?? "").trim(),
+    dersAdi: String(row["Ders Adı"] ?? "").trim()
+})).filter(d =>
+    d.sertifikaKodu &&
+    d.sertifikaAdi &&
+    d.dersKodu &&
+    d.dersAdi
+);
 
         if (tumDersler.length === 0) {
             throw new Error("Excel içerisinde geçerli ders bulunamadı.");
@@ -177,32 +177,37 @@ sertifikaSelect.addEventListener("change", function() {
 // 7. DERS ARAMA
 // ==========================================
 
-dersKodu.addEventListener("input", function() {
-
-    const aranan = this.value.trim().toLocaleUpperCase("tr-TR");
+function dersAra(arananKod) {
 
     aramaSonucu.innerHTML = "";
 
+    const aranan = String(arananKod)
+        .trim()
+        .replace(/\s+/g, "")
+        .toUpperCase();
+
     if (!aranan || !aktifSertifika) return;
+
+    console.log("Aktif sertifika:", aktifSertifika);
+    console.log("Excel dersleri:", tumDersler);
 
     const bulunanlar = tumDersler.filter(ders => {
 
-    const excelKodu = String(ders.dersKodu)
-        .trim()
-        .replace(/\s+/g, "")
-        .toLocaleUpperCase("tr-TR");
+        const excelSertifika = String(ders.sertifikaKodu).trim();
 
-    const girilenKod = String(aranan)
-        .trim()
-        .replace(/\s+/g, "")
-        .toLocaleUpperCase("tr-TR");
+        const excelDersKodu = String(ders.dersKodu)
+            .trim()
+            .replace(/\s+/g, "")
+            .toUpperCase();
 
-    return (
-        String(ders.sertifikaKodu).trim() === String(aktifSertifika).trim() &&
-        excelKodu.includes(girilenKod)
-    );
+        return (
+            excelSertifika === String(aktifSertifika).trim() &&
+            excelDersKodu.includes(aranan)
+        );
 
-});
+    });
+
+    console.log("Bulunan dersler:", bulunanlar);
 
     if (bulunanlar.length === 0) {
 
@@ -212,7 +217,7 @@ dersKodu.addEventListener("input", function() {
 
     }
 
-    bulunanlar.slice(0, 30).forEach(ders => {
+    bulunanlar.forEach(ders => {
 
         const kart = document.createElement("div");
         kart.className = "course-card";
@@ -234,9 +239,7 @@ dersKodu.addEventListener("input", function() {
         buton.disabled = eklendi;
 
         buton.addEventListener("click", function() {
-
             dersEkle(ders);
-
         });
 
         kart.appendChild(bilgi);
@@ -246,8 +249,7 @@ dersKodu.addEventListener("input", function() {
 
     });
 
-});
-
+}
 
 // ==========================================
 // 8. DERS EKLE
