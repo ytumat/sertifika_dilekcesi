@@ -632,13 +632,11 @@ form.addEventListener("submit", function(e) {
         return;
     }
 
-    const ad = document.getElementById("ad").value
+const adSoyad = document.getElementById("adSoyad").value
     .trim()
+    .replace(/\s+/g, " ")
     .toLocaleUpperCase("tr-TR");
-
-    const soyad = document.getElementById("soyad").value
-    .trim()
-    .toLocaleUpperCase("tr-TR");
+    
     const numara = document.getElementById("numara").value.trim();
     const telefon = document.getElementById("telefon").value.trim();
     const email = document.getElementById("emailUser").value.trim();
@@ -668,7 +666,7 @@ form.addEventListener("submit", function(e) {
         sertifika.sertifikaAdi;
 
     document.getElementById("outAdSoyad").textContent =
-        ad + " " + soyad;
+    adSoyad;
 
 document.getElementById("outNo").textContent =
     "Öğrenci No: " + numara;
@@ -724,12 +722,9 @@ document.getElementById("downloadBtn")
     const buton = this;
     const indirmeAlani = document.getElementById("downloadBtnDiv");
 
-    const ad = document.getElementById("ad").value
+    const adSoyad = document.getElementById("adSoyad").value
     .trim()
-    .toLocaleUpperCase("tr-TR");
-
-    const soyad = document.getElementById("soyad").value
-    .trim()
+    .replace(/\s+/g, " ")
     .toLocaleUpperCase("tr-TR");
 
     const input = document.getElementById("dilekceOutput");
@@ -800,7 +795,7 @@ document.getElementById("downloadBtn")
             imgHeight
         );
 
-        pdf.save(`${ad}_${soyad}_Sertifika_Dilekcesi.pdf`);
+        pdf.save(`${adSoyad}_Sertifika_Dilekcesi.pdf`);
 
     } catch (error) {
 
