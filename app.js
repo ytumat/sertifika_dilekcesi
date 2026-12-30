@@ -80,13 +80,14 @@ async function dersHavuzunuYukle() {
     d.dersAdi
 );
 
-        if (tumDersler.length === 0) {
+            if (tumDersler.length === 0) {
             throw new Error("Excel içerisinde geçerli ders bulunamadı.");
         }
 
         sertifikalariOlustur();
-        
-        durumGoster("Ders havuzu başarıyla yüklendi.");
+
+        // Excel başarıyla yüklendi, durum mesajını gizle
+        veriDurumu.hidden = true;
 
     } catch (error) {
 
