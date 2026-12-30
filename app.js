@@ -10,6 +10,7 @@ const EXCEL_URL = "./ders_havuzu.xlsx";
 let tumDersler = [];
 let secilenDersler = [];
 let aktifSertifika = "";
+let aktifBolum = "";
 let aramaSecimleri = new Set();
 const MAX_DERS = 10;
 
@@ -65,11 +66,13 @@ async function dersHavuzunuYukle() {
         });
         
         tumDersler = rows.map(row => ({
+    bolum: String(row["Bölüm"] ?? "").trim(),
     sertifikaKodu: String(row["Sertifika Kodu"] ?? "").trim(),
     sertifikaAdi: String(row["Sertifika Adı"] ?? "").trim(),
     dersKodu: String(row["Ders Kodu"] ?? "").trim(),
     dersAdi: String(row["Ders Adı"] ?? "").trim()
 })).filter(d =>
+    d.bolum &&
     d.sertifikaKodu &&
     d.sertifikaAdi &&
     d.dersKodu &&
@@ -81,9 +84,7 @@ async function dersHavuzunuYukle() {
         }
 
         sertifikalariOlustur();
-
-        sertifikaSelect.disabled = false;
-
+        
         durumGoster("Ders havuzu başarıyla yüklendi.");
 
     } catch (error) {
@@ -114,21 +115,39 @@ function durumGoster(mesaj) {
 
 function sertifikalariOlustur() {
 
+    sertifikaSelect.innerHTML = "";
+
+    if (!aktifBolum) {
+
+        sertifikaSelect.innerHTML =
+            '<option value="">Önce bölümünüzü seçiniz.</option>';
+
+        sertifikaSelect.disabled = true;
+
+        return;
+    }
+
     const sertifikalar = new Map();
 
-    tumDersler.forEach(ders => {
+    tumDersler
+        .filter(ders => ders.bolum === aktifBolum)
+        .forEach(ders => {
 
-        if (sertifikalar.has(ders.sertifikaKodu) &&
-            sertifikalar.get(ders.sertifikaKodu) !== ders.sertifikaAdi) {
-            throw new Error("Aynı sertifika kodunda farklı sertifika adları var.");
-        }
+            if (
+                sertifikalar.has(ders.sertifikaKodu) &&
+                sertifikalar.get(ders.sertifikaKodu) !== ders.sertifikaAdi
+            ) {
+                throw new Error(
+                    "Aynı sertifika kodunda farklı sertifika adları var."
+                );
+            }
 
-        sertifikalar.set(
-            ders.sertifikaKodu,
-            ders.sertifikaAdi
-        );
+            sertifikalar.set(
+                ders.sertifikaKodu,
+                ders.sertifikaAdi
+            );
 
-    });
+        });
 
     sertifikaSelect.innerHTML =
         '<option value="">-- Sertifika Seçiniz --</option>';
@@ -146,7 +165,53 @@ function sertifikalariOlustur() {
 
         });
 
+    sertifikaSelect.disabled = sertifikalar.size === 0;
+
+    if (sertifikalar.size === 0) {
+
+        sertifikaSelect.innerHTML =
+            '<option value="">Bu bölüme ait sertifika bulunamadı.</option>';
+
+    }
+
 }
+
+
+
+// ==========================================
+// BÖLÜM SEÇİMİ
+// ==========================================
+
+const bolumSelect = document.getElementById("bolumSelect");
+
+bolumSelect.addEventListener("change", function() {
+
+    aktifBolum = this.value;
+
+    // Önceki sertifika ve dersleri temizle
+    aktifSertifika = "";
+
+    secilenDersler = [];
+    aramaSecimleri.clear();
+
+    // Sertifika listesini yeni bölüme göre oluştur
+    sertifikalariOlustur();
+
+    // Ders arama alanını kapat
+    dersAramaAlani.hidden = true;
+
+    // Önceki arama sonuçlarını temizle
+    dersKodu.value = "";
+    aramaSonucu.innerHTML = "";
+
+    // Eklenen dersleri sıfırla
+    dersleriGoster();
+
+    // Önceki dilekçe önizlemesini kapat
+    dilekceOutput.hidden = true;
+
+});
+
 
 
 // ==========================================
@@ -203,9 +268,10 @@ function dersAra(arananKod) {
             .toUpperCase();
 
         return (
-            excelSertifika === String(aktifSertifika).trim() &&
-            excelDersKodu.includes(aranan)
-        );
+    ders.bolum === aktifBolum &&
+    excelSertifika === String(aktifSertifika).trim() &&
+    excelDersKodu.includes(aranan)
+);
 
     });
 
@@ -582,8 +648,10 @@ form.addEventListener("submit", function(e) {
     const bolum = document.getElementById("bolumSelect").value;
 
     const sertifika = tumDersler.find(
-        d => d.sertifikaKodu === aktifSertifika
-    );
+    d =>
+        d.bolum === aktifBolum &&
+        d.sertifikaKodu === aktifSertifika
+);
 
     const akademik = akademikDonemHesapla();
 
