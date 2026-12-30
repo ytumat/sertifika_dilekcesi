@@ -597,20 +597,24 @@ function formatTelefon(text) {
 
     let num = text.replace(/\D/g, "");
 
+    // +90 veya 90 ülke kodunu kaldır
     if (num.startsWith("90") && num.length === 12) {
         num = num.substring(2);
     }
 
-    if (num.startsWith("0")) {
+    // Başındaki sıfırı kaldır
+    if (num.startsWith("0") && num.length === 11) {
         num = num.substring(1);
     }
 
+    // 10 haneli numarayı biçimlendir
     if (num.length === 10) {
-        return `(${num.substring(0, 3)}) ${num.substring(3, 6)} ${num.substring(6)}`;
+
+        return `(${num.substring(0, 3)}) ${num.substring(3, 6)} ${num.substring(6, 8)} ${num.substring(8, 10)}`;
+
     }
 
     return text;
-
 }
 
 
