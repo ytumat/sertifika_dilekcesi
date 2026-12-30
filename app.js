@@ -28,6 +28,10 @@ const eklenenDersler = document.getElementById("eklenenDersler");
 const dersSayisi = document.getElementById("dersSayisi");
 const veriDurumu = document.getElementById("veriDurumu");
 const dilekceOutput = document.getElementById("dilekceOutput");
+const alanSecimi = document.getElementById("alanSecimi");
+const ekBilgiAlani = document.getElementById("ekBilgiAlani");
+const ekBilgiLabel = document.getElementById("ekBilgiLabel");
+const ekBilgi = document.getElementById("ekBilgi");
 
 
 // ==========================================
@@ -239,6 +243,31 @@ sertifikaSelect.addEventListener("change", function() {
 
 });
 
+
+alanSecimi.addEventListener("change", function () {
+
+    ekBilgi.value = "";
+
+    if (this.value === "") {
+        ekBilgiAlani.hidden = true;
+        return;
+    }
+
+    ekBilgiAlani.hidden = false;
+
+    if (this.value === "Bitirme Çalışması") {
+
+        ekBilgiLabel.textContent =
+            "Bitirme çalışması konusunu yazınız:";
+
+    } else {
+
+        ekBilgiLabel.textContent =
+            "Staj yapılan şirket adını yazınız:";
+
+    }
+
+});
 
 
 // ==========================================
@@ -636,6 +665,30 @@ form.addEventListener("submit", function(e) {
         return;
     }
 
+const secilenAlan = alanSecimi.value;
+const girilenEkBilgi = ekBilgi.value.trim();
+    
+if (!secilenAlan) {
+    alert("Lütfen sertifikaya uygun alanı seçiniz.");
+    return;
+}
+
+if (!girilenEkBilgi) {
+
+    if (secilenAlan === "Bitirme Çalışması") {
+
+        alert("Lütfen bitirme çalışması konusunu yazınız.");
+
+    } else {
+
+        alert("Lütfen staj yapılan şirket adını yazınız.");
+
+    }
+
+    return;
+}
+
+    
 const adSoyad = document.getElementById("adSoyad").value
     .trim()
     .replace(/\s+/g, " ")
@@ -644,7 +697,7 @@ const adSoyad = document.getElementById("adSoyad").value
     const numara = document.getElementById("numara").value.trim();
     const telefon = document.getElementById("telefon").value.trim();
     const email = document.getElementById("emailUser").value.trim();
-
+    
     const bolum = document.getElementById("bolumSelect").value;
 
     const sertifika = tumDersler.find(
@@ -701,6 +754,26 @@ document.getElementById("outTelefon").textContent =
 
     });
 
+    const outEkBilgi = document.getElementById("outEkBilgi");
+
+if (secilenAlan === "Bitirme Çalışması") {
+
+    outEkBilgi.innerHTML =
+        "<p><strong>Bitirme Çalışması Konusu:</strong> "
+        + girilenEkBilgi +
+        "</p>";
+
+} else {
+
+    outEkBilgi.innerHTML =
+        "<p><strong>Alan:</strong> "
+        + secilenAlan +
+        "</p>" +
+        "<p><strong>Staj Yapılan Şirket:</strong> "
+        + girilenEkBilgi +
+        "</p>";
+
+}
     dilekceOutput.hidden = false;
 
     dilekceOutput.scrollIntoView({
