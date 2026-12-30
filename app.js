@@ -567,8 +567,13 @@ form.addEventListener("submit", function(e) {
         return;
     }
 
-    const ad = document.getElementById("ad").value.trim();
-    const soyad = document.getElementById("soyad").value.trim();
+    const ad = document.getElementById("ad").value
+    .trim()
+    .toLocaleUpperCase("tr-TR");
+
+    const soyad = document.getElementById("soyad").value
+    .trim()
+    .toLocaleUpperCase("tr-TR");
     const numara = document.getElementById("numara").value.trim();
     const telefon = document.getElementById("telefon").value.trim();
     const emailUser = document.getElementById("emailUser").value.trim();
@@ -653,8 +658,13 @@ document.getElementById("downloadBtn")
     const buton = this;
     const indirmeAlani = document.getElementById("downloadBtnDiv");
 
-    const ad = document.getElementById("ad").value.trim();
-    const soyad = document.getElementById("soyad").value.trim();
+    const ad = document.getElementById("ad").value
+    .trim()
+    .toLocaleUpperCase("tr-TR");
+
+    const soyad = document.getElementById("soyad").value
+    .trim()
+    .toLocaleUpperCase("tr-TR");
 
     const input = document.getElementById("dilekceOutput");
 
