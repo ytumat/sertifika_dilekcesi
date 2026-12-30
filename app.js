@@ -38,7 +38,8 @@ async function dersHavuzunuYukle() {
 
     try {
 
-        durumGoster("Ders havuzu yükleniyor...");
+       veriDurumu.hidden = false;
+       durumGoster("Ders havuzu yükleniyor...");
 
         const response = await fetch(
             EXCEL_URL + "?v=" + Date.now(),
@@ -103,9 +104,8 @@ async function dersHavuzunuYukle() {
 // ==========================================
 
 function durumGoster(mesaj) {
-
     veriDurumu.textContent = mesaj;
-
+    veriDurumu.hidden = false;
 }
 
 
