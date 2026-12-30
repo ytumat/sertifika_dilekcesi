@@ -641,8 +641,7 @@ form.addEventListener("submit", function(e) {
     .toLocaleUpperCase("tr-TR");
     const numara = document.getElementById("numara").value.trim();
     const telefon = document.getElementById("telefon").value.trim();
-    const emailUser = document.getElementById("emailUser").value.trim();
-    const email = emailUser + "@std.yildiz.edu.tr";
+    const email = document.getElementById("emailUser").value.trim();
 
     const bolum = document.getElementById("bolumSelect").value;
 
