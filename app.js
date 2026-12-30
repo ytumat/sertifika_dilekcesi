@@ -680,9 +680,6 @@ document.getElementById("outTelefon").textContent =
     document.getElementById("outTarih").textContent =
         "Tarih: " + tarih.toLocaleDateString("tr-TR");
 
-    document.getElementById("outEpostaNotu").textContent =
-        `Bu belge ${email} adresinden bölüme iletilmiştir.`;
-
     // Dersleri 1), 2), 3) biçiminde yaz
 
     const dersAlani = document.getElementById("outDersler");
