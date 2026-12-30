@@ -188,6 +188,46 @@
 
         <hr>
 
+<div class="form-group">
+
+    <label for="alanSecimi">
+        Hangisi sertifikaya uygun alandadır?
+    </label>
+
+    <select id="alanSecimi" required>
+        <option value="">-- Seçiniz --</option>
+        <option value="Bitirme Çalışması">
+            Bitirme Çalışması
+        </option>
+        <option value="İşletmede Mesleki Eğitim">
+            İşletmede Mesleki Eğitim
+        </option>
+        <option value="Zorunlu Staj">
+            Zorunlu Staj
+        </option>
+        <option value="İsteğe Bağlı Staj">
+            İsteğe Bağlı Staj
+        </option>
+    </select>
+
+</div>
+
+<div
+    class="form-group"
+    id="ekBilgiAlani"
+    hidden
+>
+
+    <label id="ekBilgiLabel"></label>
+
+    <input
+        type="text"
+        id="ekBilgi"
+    >
+
+</div>
+
+        
         <button
             type="submit"
             id="dilekceOlusturBtn"
@@ -257,7 +297,7 @@
 
         <p id="outEmail"></p>
 
-        
+        <div id="outEkBilgi"></div>
         <div id="outEkler">
     <strong>Ekler:</strong>
     <p>1) Transkript</p>
