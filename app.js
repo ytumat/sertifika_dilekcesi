@@ -36,9 +36,7 @@ const dilekceOutput = document.getElementById("dilekceOutput");
 
 async function dersHavuzunuYukle() {
 
-    try {
-
-       veriDurumu.hidden = false;
+    try {      
        durumGoster("Ders havuzu yükleniyor...");
 
         const response = await fetch(
@@ -86,8 +84,8 @@ async function dersHavuzunuYukle() {
 
         sertifikalariOlustur();
 
-        // Excel başarıyla yüklendi, durum mesajını gizle
-        veriDurumu.hidden = true;
+veriDurumu.hidden = true;
+veriDurumu.textContent = "";
 
     } catch (error) {
 
