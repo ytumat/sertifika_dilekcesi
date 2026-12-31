@@ -763,16 +763,36 @@ document.getElementById("outTelefon").textContent =
 
     });
 
-    const outEkBilgi = document.getElementById("outEkBilgi");
+    
+const outEkBilgi = document.getElementById("outEkBilgi");
 
+const outIkinciEk = document.getElementById("outIkinciEk");
+
+// Alan seçimine göre ikinci ekin adını belirle
 if (secilenAlan === "Bitirme Çalışması") {
+
+    outIkinciEk.textContent = "2) Bitirme tezi posteri";
 
     outEkBilgi.innerHTML =
         "<p><strong>Bitirme Çalışması Konusu:</strong> "
         + girilenEkBilgi +
         "</p>";
 
+} else if (secilenAlan === "İşletmede Mesleki Eğitim") {
+
+    outIkinciEk.textContent = "2) Şirketten alınan belge";
+
+    outEkBilgi.innerHTML =
+        "<p><strong>Alan:</strong> "
+        + secilenAlan +
+        "</p>" +
+        "<p><strong>KOOP Yapılan Şirket:</strong> "
+        + girilenEkBilgi +
+        "</p>";
+
 } else {
+
+    outIkinciEk.textContent = "2) Şirketten alınan belge";
 
     outEkBilgi.innerHTML =
         "<p><strong>Alan:</strong> "
@@ -783,6 +803,7 @@ if (secilenAlan === "Bitirme Çalışması") {
         "</p>";
 
 }
+
     dilekceOutput.hidden = false;
 
     dilekceOutput.scrollIntoView({
