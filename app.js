@@ -261,7 +261,7 @@ alanSecimi.addEventListener("change", function () {
         ekBilgiLabel.textContent =
             "Bitirme çalışması konusunu yazınız:";
 
-    } else if (this.value === "İşletmede Mesleki Eğitim") {
+    } else if (this.value === "İşletmede Mesleki Eğitim (KOOP)") {
 
         ekBilgiLabel.textContent =
             "KOOP yapılan şirket adını yazınız:";
@@ -779,7 +779,7 @@ if (secilenAlan === "Bitirme Çalışması") {
         + girilenEkBilgi +
         "</p>";
 
-} else if (secilenAlan === "İşletmede Mesleki Eğitim") {
+} else if (secilenAlan === "İşletmede Mesleki Eğitim (KOOP)") {
 
     outIkinciEk.textContent = "2) Şirketten alınan belge";
 
@@ -787,7 +787,7 @@ if (secilenAlan === "Bitirme Çalışması") {
         "<p><strong>Uygulama Esasları 5.Madde 3.fıkra Uygun Alan:</strong> "
         + secilenAlan +
         "</p>" +
-        "<p><strong>KOOP Yapılan Şirket:</strong> "
+        "<p><strong>KOOP Yapılan Şirket Adı:</strong> "
         + girilenEkBilgi +
         "</p>";
 
@@ -799,7 +799,7 @@ if (secilenAlan === "Bitirme Çalışması") {
         "<p><strong>Uygulama Esasları 5.Madde 3.fıkra Uygun Alan:</strong> "
         + secilenAlan +
         "</p>" +
-        "<p><strong>Staj Yapılan Şirket:</strong> "
+        "<p><strong>Staj Yapılan Şirket Adı:</strong> "
         + girilenEkBilgi +
         "</p>";
 
