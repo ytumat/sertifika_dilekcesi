@@ -244,6 +244,7 @@ sertifikaSelect.addEventListener("change", function() {
 });
 
 
+
 alanSecimi.addEventListener("change", function () {
 
     ekBilgi.value = "";
@@ -260,12 +261,20 @@ alanSecimi.addEventListener("change", function () {
         ekBilgiLabel.textContent =
             "Bitirme çalışması konusunu yazınız:";
 
+    } else if (this.value === "İşletmede Mesleki Eğitim") {
+
+        ekBilgiLabel.textContent =
+            "KOOP yapılan şirket adını yazınız:";
+
     } else {
 
         ekBilgiLabel.textContent =
             "Staj yapılan şirket adını yazınız:";
 
     }
+
+    // Seçim değişince önceki dilekçe önizlemesini kapat
+    dilekceOutput.hidden = true;
 
 });
 
