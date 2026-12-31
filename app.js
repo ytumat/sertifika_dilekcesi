@@ -783,7 +783,7 @@ if (secilenAlan === "Bitirme Çalışması") {
     outIkinciEk.textContent = "2) Şirketten alınan belge";
 
     outEkBilgi.innerHTML =
-        "<p><strong>Alan:</strong> "
+        "<p><strong>Uygulama Esasları Madde 5-3 Uygun Alan:</strong> "
         + secilenAlan +
         "</p>" +
         "<p><strong>KOOP Yapılan Şirket:</strong> "
@@ -795,7 +795,7 @@ if (secilenAlan === "Bitirme Çalışması") {
     outIkinciEk.textContent = "2) Şirketten alınan belge";
 
     outEkBilgi.innerHTML =
-        "<p><strong>Alan:</strong> "
+        "<p><strong>Uygulama Esasları Madde 5-3 Uygun Alan:</strong> "
         + secilenAlan +
         "</p>" +
         "<p><strong>Staj Yapılan Şirket:</strong> "
