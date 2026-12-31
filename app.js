@@ -781,7 +781,7 @@ if (secilenAlan === "Bitirme Çalışması") {
 
 } else if (secilenAlan === "İşletmede Mesleki Eğitim (KOOP)") {
 
-    outIkinciEk.textContent = "2) Eğitimin başarıyla tamamlandığını gösteren, iş yeri/kurum tarafından alınmış ve bölüm başkanlığı tarafından ilgili sertifika alanıyla ilişkili olduğu belirtilerek imzalanmış belge";
+    outIkinciEk.textContent = "2) Eğitimin başarıyla tamamlandığını gösteren, iş yerinden/kurumdan alınmış ve bölüm başkanlığı tarafından ilgili sertifika alanıyla ilişkili olduğu belirtilerek imzalanmış belge";
 
     outEkBilgi.innerHTML =
         "<p><strong>Uygulama Esasları 5.Madde 3.fıkra Uygun Alan:</strong> "
@@ -793,7 +793,7 @@ if (secilenAlan === "Bitirme Çalışması") {
 
 } else {
 
-    outIkinciEk.textContent = "2) Stajın başarıyla tamamlandığını gösteren, iş yeri/kurumdan alınmış ve bölüm başkanlığı tarafından ilgili sertifika alanıyla ilişkili olduğu belirtilerek imzalanmış belge";
+    outIkinciEk.textContent = "2) Stajın başarıyla tamamlandığını gösteren, iş yerinden/kurumdan alınmış ve bölüm başkanlığı tarafından ilgili sertifika alanıyla ilişkili olduğu belirtilerek imzalanmış belge";
 
     outEkBilgi.innerHTML =
         "<p><strong>Uygulama Esasları 5.Madde 3.fıkra Uygun Alan:</strong> "
