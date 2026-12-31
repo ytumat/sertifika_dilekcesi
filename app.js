@@ -857,12 +857,13 @@ document.getElementById("downloadBtn")
 
         // PDF için görsel oluştur
         const canvas = await html2canvas(kopya, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "#FFFFFF",
-            letterRendering: true,
-            windowWidth: 1200
-        });
+    scale: 2,
+    useCORS: true,
+    backgroundColor: "#ffffff",
+    letterRendering: true,
+    windowWidth: 1200,
+    removeContainer: true
+});
 
         const imgData = canvas.toDataURL("image/jpeg", 0.95);
 
