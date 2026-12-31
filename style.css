@@ -385,6 +385,8 @@ button:disabled {
 ========================================== */
 
 #dilekceOutput.pdf-export {
+   color-scheme: light !important;
+    forced-color-adjust: none !important;
     width: 794px !important;
     max-width: none !important;
     min-height: 1123px;
@@ -393,9 +395,7 @@ button:disabled {
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
-    background: #fff !important;
-   background: #ffffff !important;
-   background-color: rgb(255,255,255) !important;
+    background: #fff !important;   
     color: #000 !important;
     font-family: Arial, sans-serif !important;
     font-size: 16px !important;
