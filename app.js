@@ -774,7 +774,8 @@ if (secilenAlan === "Bitirme Çalışması") {
     outIkinciEk.textContent = "2) Bitirme tezi posteri";
 
     outEkBilgi.innerHTML =
-        "<p><strong>Bitirme Çalışması Konusu:</strong> "
+        "<p><strong>Uygulama Esasları 5.Madde 3.fıkra Uygun Alan:</strong> Bitirme Çalışması</p>" +
+        "<p><strong>Tez Konusu:</strong> "
         + girilenEkBilgi +
         "</p>";
 
