@@ -852,6 +852,7 @@ document.getElementById("downloadBtn")
         kopya.style.left = "-10000px";
         kopya.style.top = "0";
         kopya.style.display = "block";
+        kopya.style.colorScheme = "light";
 
         document.body.appendChild(kopya);
 
@@ -861,8 +862,7 @@ document.getElementById("downloadBtn")
     useCORS: true,
     backgroundColor: "#ffffff",
     letterRendering: true,
-    windowWidth: 1200,
-    removeContainer: true
+    windowWidth: 1200    
 });
 
         const imgData = canvas.toDataURL("image/jpeg", 0.95);
