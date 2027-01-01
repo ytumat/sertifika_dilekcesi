@@ -325,7 +325,7 @@ const bilgiKutusu = document.getElementById("esdegerBilgi");
 if (bilgiKutusu) {
 
     bilgiKutusu.hidden = !esdegerVarMi;
-
+console.log("Kutunun durumu:", bilgiKutusu.hidden);
 }
 
     if (bulunanlar.length === 0) {
