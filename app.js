@@ -234,6 +234,21 @@ sertifikaSelect.addEventListener("change", function() {
 
     dersleriGoster();
 
+const sertifikaDersleri = tumDersler.filter(ders =>
+    ders.bolum === aktifBolum &&
+    String(ders.sertifikaKodu).trim() === String(aktifSertifika).trim()
+);
+
+const esdegerVarMi = sertifikaDersleri.some(
+    ders => ders.esdegerGrup
+);
+
+const bilgiKutusu = document.getElementById("esdegerBilgi");
+
+if (bilgiKutusu) {
+    bilgiKutusu.hidden = !esdegerVarMi;
+}
+    
     dilekceOutput.hidden = true;
 
     dersAramaAlani.hidden = !aktifSertifika;
@@ -312,21 +327,13 @@ function dersAra(arananKod) {
 );
 
     });
-
-    const esdegerVarMi = bulunanlar.some(
-    ders => ders.esdegerGrup
-);
-
-console.log("Bulunan dersler:", bulunanlar);
-console.log("Eşdeğer var mı:", esdegerVarMi);
-    
+      
 const bilgiKutusu = document.getElementById("esdegerBilgi");
 
 if (bilgiKutusu) {
 
     bilgiKutusu.hidden = !esdegerVarMi;
-console.log("Kutunun durumu:", bilgiKutusu.hidden);
-    console.log("SONRA:", bilgiKutusu.outerHTML);
+
 }
 
     if (bulunanlar.length === 0) {
