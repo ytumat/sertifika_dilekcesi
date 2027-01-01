@@ -141,6 +141,11 @@ button:disabled {
     font-size: 14px;
 }
 
+#esdegerBilgi {
+    background: #eef3f9;
+    color: #245da8;
+}
+
 .status-success {
     background: #e9f7ef;
     color: #217344;
