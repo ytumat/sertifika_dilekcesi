@@ -326,6 +326,7 @@ if (bilgiKutusu) {
 
     bilgiKutusu.hidden = !esdegerVarMi;
 console.log("Kutunun durumu:", bilgiKutusu.hidden);
+    console.log("SONRA:", bilgiKutusu.outerHTML);
 }
 
     if (bulunanlar.length === 0) {
