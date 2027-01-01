@@ -497,16 +497,22 @@ function dersAra(arananKod) {
     // Tüm uygun dersleri seç
     tumunuSec.addEventListener("click", function() {
 
-        const checkboxlar = liste.querySelectorAll(
-            'input[type="checkbox"]:not(:disabled)'
-        );
+    const checkboxlar = liste.querySelectorAll(
+        'input[type="checkbox"]'
+    );
 
-        checkboxlar.forEach(cb => {
+    checkboxlar.forEach(cb => {
+
+        if (!cb.disabled) {
+
             cb.checked = true;
             cb.dispatchEvent(new Event("change"));
-        });
+
+        }
 
     });
+
+});
 
     // Seçimleri temizle
     secimiTemizle.addEventListener("click", function() {
