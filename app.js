@@ -73,7 +73,8 @@ async function dersHavuzunuYukle() {
     sertifikaKodu: String(row["Sertifika Kodu"] ?? "").trim(),
     sertifikaAdi: String(row["Sertifika Adı"] ?? "").trim(),
     dersKodu: String(row["Ders Kodu"] ?? "").trim(),
-    dersAdi: String(row["Ders Adı"] ?? "").trim()
+    dersAdi: String(row["Ders Adı"] ?? "").trim(),
+    esdegerGrup: String(row["Eşdeğer Grup"] ?? "").trim()
 })).filter(d =>
     d.bolum &&
     d.sertifikaKodu &&
@@ -381,15 +382,61 @@ function dersAra(arananKod) {
 
         checkbox.addEventListener("change", function() {
 
-            if (this.checked) {
-                aramaSecimleri.add(ders.dersKodu);
-            } else {
-                aramaSecimleri.delete(ders.dersKodu);
-            }
+    if (this.checked) {
 
-            secimSayisiniGuncelle();
+        aramaSecimleri.add(ders.dersKodu);
 
-        });
+        // Eşdeğer dersleri pasifleştir
+        if (ders.esdegerGrup) {
+
+            liste.querySelectorAll('input[type="checkbox"]')
+            .forEach((cb, index) => {
+
+                const digerDers = bulunanlar[index];
+
+                if (
+                    digerDers.esdegerGrup === ders.esdegerGrup &&
+                    digerDers.dersKodu !== ders.dersKodu
+                ) {
+
+                    cb.disabled = true;
+
+                }
+
+            });
+
+        }
+
+    } else {
+
+        aramaSecimleri.delete(ders.dersKodu);
+
+        // Seçim kaldırılırsa eşdeğerleri tekrar aç
+        if (ders.esdegerGrup) {
+
+            liste.querySelectorAll('input[type="checkbox"]')
+            .forEach((cb, index) => {
+
+                const digerDers = bulunanlar[index];
+
+                if (
+                    digerDers.esdegerGrup === ders.esdegerGrup &&
+                    digerDers.dersKodu !== ders.dersKodu
+                ) {
+
+                    cb.disabled = false;
+
+                }
+
+            });
+
+        }
+
+    }
+
+    secimSayisiniGuncelle();
+
+});
 
         liste.appendChild(kart);
 
