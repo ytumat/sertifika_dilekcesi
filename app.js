@@ -327,14 +327,6 @@ function dersAra(arananKod) {
 );
 
     });
-      
-const bilgiKutusu = document.getElementById("esdegerBilgi");
-
-if (bilgiKutusu) {
-
-    bilgiKutusu.hidden = !esdegerVarMi;
-
-}
 
     if (bulunanlar.length === 0) {
         aramaSonucu.textContent = "Eşleşen ders bulunamadı.";
