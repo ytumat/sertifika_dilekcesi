@@ -552,11 +552,36 @@ dersKodu.addEventListener("input", function() {
 
 function dersleriTopluEkle(dersler) {
 
-    const yeniDersler = dersler.filter(ders =>
-        !secilenDersler.some(
+    const yeniDersler = dersler.filter(ders => {
+
+    // Aynı ders zaten ekli mi?
+    if (
+        secilenDersler.some(
             mevcut => mevcut.dersKodu === ders.dersKodu
         )
-    );
+    ) {
+        return false;
+    }
+
+
+    // Eşdeğer grup kontrolü
+    if (ders.esdegerGrup) {
+
+        const ayniGrupVar = secilenDersler.some(
+            mevcut =>
+                mevcut.esdegerGrup &&
+                mevcut.esdegerGrup === ders.esdegerGrup
+        );
+
+        if (ayniGrupVar) {
+            return false;
+        }
+
+    }
+
+    return true;
+
+});
 
     if (secilenDersler.length + yeniDersler.length > MAX_DERS) {
 
@@ -576,9 +601,10 @@ function dersleriTopluEkle(dersler) {
     yeniDersler.forEach(ders => {
 
         secilenDersler.push({
-            dersKodu: ders.dersKodu,
-            dersAdi: ders.dersAdi
-        });
+    dersKodu: ders.dersKodu,
+    dersAdi: ders.dersAdi,
+    esdegerGrup: ders.esdegerGrup
+});
 
     });
 
