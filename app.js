@@ -313,6 +313,18 @@ function dersAra(arananKod) {
 
     });
 
+    const esdegerVarMi = bulunanlar.some(
+    ders => ders.esdegerGrup
+);
+
+const bilgiKutusu = document.getElementById("esdegerBilgi");
+
+if (bilgiKutusu) {
+
+    bilgiKutusu.hidden = !esdegerVarMi;
+
+}
+
     if (bulunanlar.length === 0) {
         aramaSonucu.textContent = "Eşleşen ders bulunamadı.";
         return;
