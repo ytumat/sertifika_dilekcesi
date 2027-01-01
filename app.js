@@ -317,6 +317,9 @@ function dersAra(arananKod) {
     ders => ders.esdegerGrup
 );
 
+console.log("Bulunan dersler:", bulunanlar);
+console.log("Eşdeğer var mı:", esdegerVarMi);
+    
 const bilgiKutusu = document.getElementById("esdegerBilgi");
 
 if (bilgiKutusu) {
