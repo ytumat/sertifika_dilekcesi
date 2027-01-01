@@ -708,13 +708,21 @@ function akademikDonemHesapla() {
     const ay = tarih.getMonth() + 1;
     const yil = tarih.getFullYear();
 
-    const donem = (ay >= 2 && ay <= 7)
-        ? "BAHAR"
-        : "GÜZ";
+    let donem;
+    let akademikYil;
 
-    const akademikYil = donem === "BAHAR"
-        ? `${yil - 1}-${yil}`
-        : `${yil}-${yil + 1}`;
+    if (ay >= 2 && ay <= 7) {
+        donem = "BAHAR";
+        akademikYil = `${yil - 1}-${yil}`;
+    } else {
+        donem = "GÜZ";
+
+        if (ay >= 8) {
+            akademikYil = `${yil}-${yil + 1}`;
+        } else {
+            akademikYil = `${yil - 1}-${yil}`;
+        }
+    }
 
     return { akademikYil, donem };
 
